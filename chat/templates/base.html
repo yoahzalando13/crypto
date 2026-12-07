@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block titre %}Messagerie{% endblock %} — CryptoMsg</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+    header { background: #1f3a5f; color: #fff; padding: .8rem 1.5rem; display: flex; gap: 1.2rem; align-items: center; }
+    header a { color: #fff; text-decoration: none; }
+    header .logo { font-weight: 700; margin-right: auto; }
+    header form { display: inline; }
+    header button { background: none; border: 1px solid #fff8; color: #fff; padding: .25rem .6rem; border-radius: 4px; cursor: pointer; }
+    main { max-width: 900px; margin: 1.5rem auto; background: #fff; padding: 1.5rem 2rem; border-radius: 8px; box-shadow: 0 1px 3px #0002; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #e3e3e3; }
+    tr.non-lu td { font-weight: 600; }
+    .badge { font-size: .75rem; padding: .1rem .45rem; border-radius: 10px; background: #e3e8ef; }
+    .badge.AES { background: #d4ecff; } .badge.RSA { background: #ffe3c4; } .badge.HYBRIDE { background: #e2d4ff; }
+    .ok { color: #137333; } .ko { color: #b3261e; } .nv { color: #8a6d00; }
+    pre { background: #f6f8fa; padding: .8rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; font-size: .85rem; }
+    .flash { padding: .6rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .flash.success { background: #e6f4ea; } .flash.error { background: #fce8e6; } .flash.warning { background: #fef7e0; }
+    .btn { display: inline-block; background: #1f3a5f; color: #fff; padding: .45rem .9rem; border-radius: 5px; border: 0; text-decoration: none; cursor: pointer; }
+    .btn.secondaire { background: #888; }
+    form p { margin: .6rem 0; } input, select, textarea { width: 100%; padding: .4rem; box-sizing: border-box; }
+    .helptext, .errorlist { font-size: .8rem; color: #666; }
+  </style>
+</head>
+<body>
+<header>
+  <span class="logo">🔐 CryptoMsg</span>
+  {% if user.is_authenticated %}
+    <a href="{% url 'chat:boite_reception' %}">Réception</a>
+    <a href="{% url 'chat:envoyes' %}">Envoyés</a>
+    <a href="{% url 'chat:nouveau' %}">Écrire</a>
+    <a href="{% url 'chat:mes_cles' %}">Mes clés</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+      <button type="submit">Déconnexion ({{ user.username }})</button>
+    </form>
+  {% else %}
+    <a href="{% url 'login' %}">Connexion</a>
+    <a href="{% url 'inscription' %}">Inscription</a>
+  {% endif %}
+</header>
+<main>
+  {% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

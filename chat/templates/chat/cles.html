@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Mes clés{% endblock %}
+{% block contenu %}
+<h2>Mes clés RSA</h2>
+{% if profil.cle_publique %}
+  <p>Clé publique (partagée avec les autres utilisateurs) :</p>
+  <pre>{{ profil.cle_publique }}</pre>
+  <p>Clé privée : <i>stockée sur le serveur (à des fins pédagogiques uniquement — voir README).</i></p>
+{% else %}
+  <p>Vous n'avez pas encore de paire de clés.</p>
+{% endif %}
+<form method="post">{% csrf_token %}
+  <button class="btn" type="submit">{% if profil.cle_publique %}Régénérer{% else %}Générer{% endif %} ma paire de clés</button>
+</form>
+{% if profil.cle_publique %}
+<p class="helptext">⚠ Régénérer les clés rendra illisibles les messages RSA/Hybride déjà reçus. Pourquoi ?</p>
+{% endif %}
+{% endblock %}

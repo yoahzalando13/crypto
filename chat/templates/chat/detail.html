@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}{{ msg.sujet }}{% endblock %}
+{% block contenu %}
+<h2>{{ msg.sujet }}</h2>
+<p>
+  De <b>{{ msg.expediteur }}</b> à <b>{{ msg.destinataire }}</b> —
+  {{ msg.date_envoi|date:"d/m/Y H:i" }} —
+  <span class="badge {{ msg.algorithme }}">{{ msg.get_algorithme_display }}</span>
+</p>
+
+<h3>Message {% if r.dechiffre %}déchiffré{% else %}(non déchiffré){% endif %}</h3>
+{% if r.erreur %}<div class="flash error">{{ r.erreur }}</div>{% endif %}
+<pre>{{ r.texte }}</pre>
+
+<p>Intégrité :
+  {% if r.integrite == "OK" %}<b class="ok">✔ OK — l'empreinte correspond</b>
+  {% elif r.integrite == "ALTÉRÉ" %}<b class="ko">✘ ALTÉRÉ — l'empreinte ne correspond pas !</b>
+  {% else %}<b class="nv">? Non vérifiée</b>{% endif %}
+</p>
+
+<details open>
+  <summary><b>Ce qui est réellement stocké en base de données</b></summary>
+  <p>contenu :</p><pre>{{ msg.contenu }}</pre>
+  {% if msg.cle_chiffree %}<p>cle_chiffree (clé AES de session chiffrée en RSA) :</p><pre>{{ msg.cle_chiffree }}</pre>{% endif %}
+  <p>empreinte :</p><pre>{{ msg.empreinte|default:"(aucune)" }}</pre>
+</details>
+
+{% if msg.destinataire == user %}
+<p><a class="btn secondaire" href="{% url 'chat:alterer' msg.pk %}">🧪 Simuler une altération en base</a></p>
+{% endif %}
+{% endblock %}

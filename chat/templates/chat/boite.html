@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<h2>{{ titre }}</h2>
+{% if liste %}
+<table>
+  <tr><th>{% if recus %}De{% else %}À{% endif %}</th><th>Sujet</th><th>Chiffrement</th><th>Date</th></tr>
+  {% for m in liste %}
+  <tr class="{% if recus and not m.lu %}non-lu{% endif %}">
+    <td>{% if recus %}{{ m.expediteur }}{% else %}{{ m.destinataire }}{% endif %}</td>
+    <td><a href="{% url 'chat:detail' m.pk %}">{{ m.sujet }}</a></td>
+    <td><span class="badge {{ m.algorithme }}">{{ m.algorithme }}</span></td>
+    <td>{{ m.date_envoi|date:"d/m/Y H:i" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Aucun message.</p>
+{% endif %}
+{% endblock %}

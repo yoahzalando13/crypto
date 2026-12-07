@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Altération{% endblock %}
+{% block contenu %}
+<h2>🧪 Simulation d'attaque : « {{ msg.sujet }} »</h2>
+<p>Vous jouez le rôle d'un attaquant ayant accès à la base de données.
+Modifiez le contenu stocké (changez une lettre, un caractère base64...), puis
+observez : le déchiffrement échoue-t-il ? L'intégrité est-elle détectée comme altérée ?</p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Enregistrer l'altération</button>
+  <a class="btn secondaire" href="{% url 'chat:detail' msg.pk %}">Annuler</a>
+</form>
+{% endblock %}
